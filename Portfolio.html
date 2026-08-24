@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ananya S R — AI Development</title>
+<meta name="description" content="Portfolio of Ananya S R, Computer Science Engineering student building toward AI development.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#000;
+    --white:#fff;
+    --g050:#fbfbfd;
+    --g100:#f5f5f7;
+    --g200:#e8e8ed;
+    --g300:#d2d2d7;
+    --g500:#86868b;
+    --g700:#424245;
+    --g900:#1d1d1f;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--white);
+    color:var(--g900);
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    font-size:17px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{ margin:0; font-weight:600; letter-spacing:-0.02em; }
+  a{ color:inherit; text-decoration:none; }
+  img,svg{ display:block; max-width:100%; }
+  .wrap{ max-width:1100px; margin:0 auto; padding:0 24px; }
+  section{ padding:130px 0; position:relative; }
+  .on-black{ background:var(--black); color:var(--white); }
+  .on-g100{ background:var(--g100); color:var(--g900); }
+  .eyebrow{
+    font-size:13px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--g500); margin-bottom:18px;
+  }
+  .on-black .eyebrow{ color:#a1a1a6; }
+  .center{ text-align:center; }
+
+  /* ---------- CSS-only scroll reveal (progressive enhancement) ---------- */
+  .reveal{
+    opacity:0; transform:translateY(28px);
+    animation:revealAnim linear both;
+    animation-timeline:view();
+    animation-range:entry 0% cover 28%;
+  }
+  @keyframes revealAnim{
+    from{ opacity:0; transform:translateY(28px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  @supports not (animation-timeline: view()){
+    .reveal{ animation-duration:0.9s; animation-delay:0.05s; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ animation:none; opacity:1; transform:none; }
+  }
+
+  /* ---------- NAV (CSS-only mobile menu via checkbox hack) ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(0,0,0,0.86);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:52px;
+  }
+  .brand{ font-weight:600; font-size:14.5px; color:#fff; letter-spacing:-0.01em; }
+  .nav-links{ display:flex; gap:34px; }
+  .nav-links a{
+    color:#f5f5f7; font-size:12.5px; font-weight:400; opacity:0.82;
+    transition:opacity .2s ease;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{ opacity:1; }
+  .nav-cta{
+    font-size:12.5px; color:#000; background:#fff;
+    padding:7px 16px; border-radius:980px; font-weight:500;
+    transition:opacity .2s ease;
+  }
+  .nav-cta:hover{ opacity:0.85; }
+  #nav-toggle{ display:none; }
+  .nav-toggle-label{ display:none; }
+
+  /* ---------- BUTTONS ---------- */
+  .btn{
+    font-size:15px; font-weight:400;
+    padding:12px 24px; border-radius:980px;
+    display:inline-flex; align-items:center; gap:6px;
+    transition:opacity .2s ease, background .2s ease;
+  }
+  .btn-white{ background:#fff; color:#000; }
+  .btn-white:hover{ opacity:0.85; }
+  .btn-outline{ border:1px solid rgba(255,255,255,0.5); color:#fff; }
+  .btn-outline:hover{ border-color:#fff; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    text-align:center; padding-top:52px;
+    background:#000; color:#fff; overflow:hidden;
+  }
+  .hero-glow{
+    position:absolute; top:50%; left:50%; width:900px; height:900px;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 65%);
+    pointer-events:none;
+  }
+  .hero-inner{ position:relative; z-index:1; max-width:780px; margin:0 auto; padding:0 24px; }
+  .badge-pill{
+    display:inline-block; font-size:12.5px; font-weight:500; letter-spacing:0.04em;
+    color:#a1a1a6; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.14);
+    padding:7px 16px; border-radius:980px; margin-bottom:28px;
+    animation:fadeUp .8s ease both;
+  }
+  .hero h1{
+    font-size:clamp(44px, 8vw, 88px); font-weight:700; letter-spacing:-0.035em;
+    color:#fff; line-height:1.02;
+    animation:fadeUp .9s ease .1s both;
+  }
+  .hero .sub{
+    font-size:clamp(19px,2.6vw,26px); font-weight:400; color:#f5f5f7;
+    margin-top:20px; letter-spacing:-0.01em; line-height:1.3;
+    animation:fadeUp .9s ease .22s both;
+  }
+  .hero p.lede{
+    color:#a1a1a6; max-width:520px; margin:20px auto 0; font-size:16px;
+    animation:fadeUp .9s ease .34s both;
+  }
+  .hero-ctas{
+    display:flex; gap:14px; flex-wrap:wrap; margin-top:38px; justify-content:center;
+    animation:fadeUp .9s ease .46s both;
+  }
+  @keyframes fadeUp{ from{ opacity:0; transform:translateY(18px); } to{ opacity:1; transform:translateY(0); } }
+  .scroll-cue{
+    position:absolute; bottom:36px; left:50%; transform:translateX(-50%);
+    font-size:12px; color:#6e6e73; letter-spacing:0.05em;
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+  }
+  .scroll-cue .line{ width:1px; height:26px; background:linear-gradient(#6e6e73, transparent); animation:cue 1.8s infinite; }
+  @keyframes cue{ 0%{opacity:0;} 40%{opacity:1;} 100%{opacity:0;} }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ margin-top:44px; max-width:720px; display:flex; flex-direction:column; gap:20px; }
+  .about-grid p{ color:var(--g700); font-size:16.5px; line-height:1.65; margin:0; }
+
+  /* ---------- PINNED STATEMENT (position:sticky + scroll-driven zoom) ---------- */
+  .pin-outer{ height:220vh; position:relative; padding:0; }
+  .pin-sticky{
+    position:sticky; top:0; height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--g050); overflow:hidden;
+  }
+  .pin-text{
+    max-width:900px; margin:0 auto; padding:0 24px;
+    font-size:clamp(28px,5vw,54px); font-weight:600; letter-spacing:-0.025em;
+    text-align:center; line-height:1.25; color:var(--g900);
+    animation:pinZoom linear both;
+    animation-timeline:view();
+    animation-range:contain 0% contain 100%;
+  }
+  @keyframes pinZoom{
+    from{ opacity:0.25; transform:scale(0.88); }
+    to{ opacity:1; transform:scale(1); }
+  }
+  @supports not (animation-timeline: view()){
+    .pin-text{ animation:fadeUp 1s ease both; }
+  }
+  .pin-text .dim{ color:var(--g300); }
+
+  /* ---------- COMMUNITY ---------- */
+  .community-grid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:1px; background:rgba(255,255,255,0.12); margin-top:56px; }
+  .community-card{ background:#000; padding:44px 38px; display:flex; flex-direction:column; gap:16px; }
+  .community-card .yr{ font-size:13px; color:#86868b; }
+  .community-card h3{ font-size:24px; font-weight:600; color:#fff; letter-spacing:-0.015em; }
+  .community-card p{ color:#a1a1a6; font-size:15px; margin:0; line-height:1.55; }
+  .community-card .role{
+    display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.04em;
+    color:#fff; border:1px solid rgba(255,255,255,0.3); padding:5px 12px; border-radius:980px;
+    width:fit-content;
+  }
+
+  /* ---------- BIG STATEMENT HEADS ---------- */
+  .head-lg{ font-size:clamp(32px,5vw,52px); font-weight:600; letter-spacing:-0.025em; max-width:640px; }
+  .head-sub{ color:var(--g500); font-size:17px; max-width:520px; margin-top:16px; }
+  .on-black .head-sub{ color:#a1a1a6; }
+
+  /* ---------- SKILLS ---------- */
+  .skill-focus{
+    display:flex; align-items:center; gap:18px; background:#fff; border:1px solid var(--g300);
+    border-radius:18px; padding:22px 26px; margin:52px 0 44px; max-width:640px;
+  }
+  .skill-focus .dot{ width:10px; height:10px; border-radius:50%; background:#000; flex:none; }
+  .skill-focus .t{ font-weight:600; font-size:15.5px; }
+  .skill-focus .d{ font-size:13.5px; color:var(--g500); margin-top:2px; }
+  .skill-group{ margin-bottom:30px; }
+  .skill-group:last-child{ margin-bottom:0; }
+  .skill-group .glabel{ font-size:12.5px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--g500); margin-bottom:14px; }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:10px; }
+  .chip{
+    background:#fff; border:1px solid var(--g300); color:var(--g900);
+    padding:9px 16px; border-radius:980px; font-size:14px; font-weight:500;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .chip:hover{ border-color:#000; }
+  .chip.learning{ color:var(--g500); border-style:dashed; }
+  .chip.learning::after{ content:" · learning"; color:var(--g500); font-size:12px; }
+  .chip.focus{ background:#000; color:#fff; border-color:#000; }
+
+  /* ---------- PROJECTS ---------- */
+  .project-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:rgba(255,255,255,0.12); margin-top:52px; }
+  .project-card{ background:#000; padding:40px; display:flex; flex-direction:column; gap:16px; min-height:280px; }
+  .project-card .ptag{ font-size:12.5px; color:#86868b; letter-spacing:0.02em; }
+  .project-card h3{ font-size:23px; font-weight:600; color:#fff; letter-spacing:-0.015em; }
+  .project-card p{ color:#a1a1a6; font-size:15px; margin:0; line-height:1.55; flex:1; }
+  .project-stack{ display:flex; gap:8px; flex-wrap:wrap; }
+  .project-stack span{ font-size:12px; color:#d2d2d7; border:1px solid rgba(255,255,255,0.2); padding:4px 11px; border-radius:980px; }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{ position:relative; padding-left:32px; margin-top:52px; max-width:640px; }
+  .timeline::before{ content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:var(--g300); }
+  .tl-item{ position:relative; padding-bottom:40px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:""; position:absolute; left:-32px; top:4px;
+    width:11px; height:11px; border-radius:50%; background:#fff; border:2px solid var(--g300);
+  }
+  .tl-item.current::before{ background:#000; border-color:#000; }
+  .tl-item.highlight{ background:#fff; border:1px solid var(--g300); border-radius:16px; padding:24px 26px; }
+  .tl-item.highlight::before{ top:28px; }
+  .tl-item.highlight .tl-title{ font-size:20px; }
+  .tl-date{ font-size:13px; color:var(--g500); margin-bottom:6px; font-weight:500; }
+  .tl-title{ font-weight:600; font-size:18px; letter-spacing:-0.01em; }
+  .tl-org{ color:var(--g500); font-size:14.5px; margin-top:3px; }
+  .tl-detail{ color:var(--g700); font-size:14.5px; margin-top:9px; line-height:1.55; }
+  .tl-metric{
+    display:inline-block; margin-top:12px; font-size:12.5px; font-weight:600;
+    background:var(--g100); color:var(--g900); padding:5px 12px; border-radius:980px;
+  }
+
+  /* ---------- CERTS ---------- */
+  .cert-list{ display:flex; flex-direction:column; margin-top:44px; }
+  .cert-row{
+    display:flex; justify-content:space-between; align-items:baseline; gap:16px;
+    padding:20px 0; border-bottom:1px solid var(--g300); flex-wrap:wrap;
+  }
+  .cert-row:first-child{ border-top:1px solid var(--g300); }
+  .cert-name{ font-weight:600; font-size:15.5px; }
+  .cert-org{ color:var(--g500); font-size:13.5px; margin-top:3px; }
+  .cert-date{ font-size:12.5px; color:var(--g500); white-space:nowrap; }
+
+  /* ---------- STRENGTHS ---------- */
+  .strength-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:44px; }
+  .strength-chip{ font-size:14px; font-weight:500; color:var(--g900); border:1px solid var(--g300); padding:10px 18px; border-radius:980px; }
+
+  /* ---------- ACADEMIC RECORD (de-emphasized) ---------- */
+  .record-strip{ border-top:1px solid var(--g300); border-bottom:1px solid var(--g300); padding:22px 0; margin-top:20px; }
+  .record-strip .rlabel{ font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--g500); margin-bottom:10px; }
+  .record-line{ font-size:13.5px; color:var(--g700); display:flex; flex-wrap:wrap; gap:6px 0; row-gap:6px; }
+  .record-line span{ color:var(--g500); }
+  .record-line b{ color:var(--g900); font-weight:600; }
+  .record-sep{ margin:0 10px; color:var(--g300); }
+
+  /* ---------- FOOTER ---------- */
+  footer{ background:#000; color:#fff; padding:120px 0 40px; }
+  .contact-inner{ text-align:center; max-width:600px; margin:0 auto; }
+  .contact-inner h2{ color:#fff; font-size:clamp(32px,5vw,54px); letter-spacing:-0.03em; }
+  .contact-inner p{ color:#a1a1a6; margin-top:16px; font-size:17px; }
+  .contact-links{ display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:34px; }
+  .contact-links a{
+    font-size:14px; border:1px solid rgba(255,255,255,0.2); padding:11px 20px; border-radius:980px;
+    color:#fff; transition:border-color .2s ease, background .2s ease;
+  }
+  .contact-links a:hover{ border-color:#fff; background:rgba(255,255,255,0.06); }
+  .footer-bottom{
+    margin-top:80px; padding-top:24px; border-top:1px solid rgba(255,255,255,0.12);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+    font-size:12px; color:#6e6e73;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1000px){
+    .community-grid{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width: 860px){
+    section{ padding:96px 0; }
+    .community-grid, .project-grid{ grid-template-columns:1fr; }
+
+    .nav-toggle-label{
+      display:block; background:none; border:none; color:#fff; font-size:20px; cursor:pointer;
+      line-height:1; user-select:none;
+    }
+    .nav-links{
+      position:fixed; top:52px; left:0; right:0;
+      background:rgba(0,0,0,0.96);
+      flex-direction:column; padding:18px 24px; gap:18px;
+      border-bottom:1px solid rgba(255,255,255,0.1);
+      transform:translateY(-8px); opacity:0; pointer-events:none;
+      transition:opacity .2s ease, transform .2s ease;
+    }
+    #nav-toggle:checked ~ .nav-links{
+      transform:translateY(0); opacity:1; pointer-events:auto;
+    }
+    .nav-cta{ display:none; }
+  }
+  @media (max-width: 560px){
+    .hero-ctas{ flex-direction:column; align-items:stretch; }
+    .btn{ justify-content:center; }
+  }
+  :focus-visible{ outline:2px solid #fff; outline-offset:3px; }
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="nav-toggle">
+
+<header>
+  <nav class="wrap">
+    <div class="brand">Ananya S R</div>
+    <label class="nav-toggle-label" for="nav-toggle" aria-label="Toggle menu">☰</label>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#focus">Focus</a>
+      <a href="#community">Community</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+    </div>
+    <a class="nav-cta" href="mailto:ananyasr2025@gmail.com">Email me</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="badge-pill">B.E. CSE · SEM 3 · 2025–2029</div>
+    <h1>Ananya S R</h1>
+    <p class="sub">Aspiring AI Developer.</p>
+    <p class="lede">Turning early‑stage learning into real, working AI — one project, one line of code at a time.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-white" href="mailto:ananyasr2025@gmail.com">Email me</a>
+      <a class="btn btn-outline" href="https://github.com/ananyasr2025" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn btn-outline" href="https://linkedin.com/in/ananya-s-r-7a682b385" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow reveal">About</div>
+    <h2 class="head-lg reveal">A second‑year CSE student, pointed at AI.</h2>
+    <p class="head-sub reveal">The short version of where I am and how I got here.</p>
+    <div class="about-grid reveal">
+      <p>I'm currently in my second year of B.E. Computer Science Engineering at Sapthagiri NPS University, Bengaluru — Semester 3, having started the degree in 2025. Alongside coursework, I'm going through the college-integrated IBM ICE AI &amp; ML program, which has given me a working foundation in Python, data handling, and the logical building blocks ML is built on.</p>
+      <p>Outside the classroom, I stay close to the people actually building things: I'm a core team member of the OSCODE Chapter at SNPSU, part of the marketing team at SLUG Club — the university's open-source community — and I serve as a Student HRD Coordinator for the student association, helping run engagement and department-level events.</p>
+      <p>All of it points the same direction: I'm looking for an internship — like the one I'm applying for at Infosys — where I can turn this early-stage learning into real, working AI.</p>
+    </div>
+  </div>
+</section>
+
+<section id="focus" class="pin-outer">
+  <div class="pin-sticky">
+    <p class="pin-text">Everything here is pointed at <span class="dim">one goal</span> — becoming an AI developer who <b>ships</b>.</p>
+  </div>
+</section>
+
+<section id="community" class="on-black">
+  <div class="wrap">
+    <div class="eyebrow reveal">Community</div>
+    <h2 class="head-lg reveal">Building in public, together.</h2>
+    <p class="head-sub reveal">Outside the classroom, I show up where things get built — organizing events and contributing to open source.</p>
+    <div class="community-grid reveal">
+      <div class="community-card">
+        <div class="yr">2026</div>
+        <span class="role">Core Team Member</span>
+        <h3>OSCODE Chapter, SNPSU</h3>
+        <p>Part of the core team behind the chapter — helping conduct events and workshops for the student developer community at Sapthagiri NPS University.</p>
+      </div>
+      <div class="community-card">
+        <div class="yr">Ongoing</div>
+        <span class="role">Marketing Team</span>
+        <h3>SLUG Club</h3>
+        <p>The university's open-source community. Part of the marketing team, helping spread the word and grow engagement around open-source projects and practices.</p>
+      </div>
+      <div class="community-card">
+        <div class="yr">Ongoing</div>
+        <span class="role">Coordinator</span>
+        <h3>Student HRD Coordinator</h3>
+        <p>Coordinating HR development activities, student engagement, and department-level events for the Student Association at Sapthagiri NPS University.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow reveal">Skills</div>
+    <h2 class="head-lg reveal">What I work with.</h2>
+    <p class="head-sub reveal">Foundational and growing — an honest snapshot of where I am right now.</p>
+
+    <div class="skill-focus reveal">
+      <span class="dot"></span>
+      <div>
+        <div class="t">Primary focus: AI Development</div>
+        <div class="d">Building toward practical, hands-on AI &amp; ML projects rather than theory alone.</div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="skill-group">
+        <div class="glabel">Languages</div>
+        <div class="chip-row">
+          <span class="chip focus">Python</span><span class="chip">C</span><span class="chip">C++</span><span class="chip">SQL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="glabel">AI &amp; ML</div>
+        <div class="chip-row">
+          <span class="chip focus">AI Development</span><span class="chip">Python for ML</span><span class="chip">Basic data handling</span><span class="chip">Logical reasoning for ML</span><span class="chip">Design &amp; innovation</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="glabel">Full Stack</div>
+        <div class="chip-row">
+          <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Flask (Python)</span><span class="chip">MySQL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="glabel">Open Source &amp; Community</div>
+        <div class="chip-row">
+          <span class="chip">Open-source collaboration — SLUG Club (Marketing)</span><span class="chip">Event &amp; workshop coordination — OSCODE</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="glabel">Tools &amp; Platforms</div>
+        <div class="chip-row">
+          <span class="chip">VS Code</span><span class="chip">Git &amp; GitHub</span><span class="chip">IBM SkillsBuild</span><span class="chip">Command line basics</span>
+          <span class="chip learning">Google Colab</span><span class="chip learning">Jupyter Notebook</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="glabel">Core Concepts</div>
+        <div class="chip-row">
+          <span class="chip">Data types &amp; control flow</span><span class="chip">Functions</span><span class="chip">Basic OOP</span><span class="chip">Database basics</span><span class="chip">Data structures</span><span class="chip">Algorithmic thinking</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="on-black">
+  <div class="wrap">
+    <div class="eyebrow reveal">Projects</div>
+    <h2 class="head-lg reveal">What I've built.</h2>
+    <div class="project-grid reveal">
+      <div class="project-card">
+        <div class="ptag">Full Stack · 2025–26</div>
+        <h3>EduSpace — Student Management System</h3>
+        <p>A full-stack student management system: a Flask (Python) backend with a MySQL database, and an HTML, CSS &amp; JavaScript frontend, handling student records and day-to-day academic workflows end to end.</p>
+        <div class="project-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Flask</span><span>MySQL</span></div>
+      </div>
+      <div class="project-card">
+        <div class="ptag">Web Development · 2024</div>
+        <h3>Personal Portfolio Website</h3>
+        <p>A static personal portfolio built with HTML and CSS to showcase academic and project work — a responsive layout, clean UI, and semantic markup.</p>
+        <div class="project-stack"><span>HTML</span><span>CSS</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="on-g100">
+  <div class="wrap">
+    <div class="eyebrow reveal">Education</div>
+    <h2 class="head-lg reveal">Timeline.</h2>
+    <p class="head-sub reveal">Where the current chapter is happening, and what came before it.</p>
+    <div class="timeline reveal">
+      <div class="tl-item current highlight">
+        <div class="tl-date">2025 — Present</div>
+        <div class="tl-title">B.E., Computer Science Engineering</div>
+        <div class="tl-org">Sapthagiri NPS University, Bengaluru</div>
+        <div class="tl-detail">Semester 2 completed, Semester 3 in progress — currently the main focus. Core team member, OSCODE Chapter SNPSU · Marketing team, SLUG Club · Student HRD Coordinator.</div>
+        <div class="tl-metric">Sem 1 SGPA: 9.91 / 10 · Sem 2: Completed · Sem 3: In progress</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2023 — 2025</div>
+        <div class="tl-title">Pre-University (PCMC)</div>
+        <div class="tl-org">Schoenstatt St. Mary's PU College</div>
+        <div class="tl-detail">Physics, Chemistry, Mathematics, Computer Science.</div>
+        <div class="tl-metric">Aggregate: 92.83%</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Passed 2023</div>
+        <div class="tl-title">Secondary School (10th Standard)</div>
+        <div class="tl-org">Schoenstatt St. Mary's High School</div>
+        <div class="tl-detail">Schooled at the same institution from Class 1 through Class 10.</div>
+        <div class="tl-metric">Score: 97.28%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal">Certifications &amp; Courses</div>
+    <h2 class="head-lg reveal">Learning, logged.</h2>
+    <div class="cert-list reveal">
+      <div class="cert-row">
+        <div><div class="cert-name">IBM ICE (Innovation Centre for Education) — AI &amp; ML Course</div><div class="cert-org">IBM SkillsBuild Platform · College-integrated</div></div>
+        <div class="cert-date">2025–26</div>
+      </div>
+      <div class="cert-row">
+        <div><div class="cert-name">Web Development Certification</div><div class="cert-org">Online / self-paced</div></div>
+        <div class="cert-date">—</div>
+      </div>
+      <div class="cert-row">
+        <div><div class="cert-name">Python Programming</div><div class="cert-org">Semester 1 coursework</div></div>
+        <div class="cert-date">Completed</div>
+      </div>
+      <div class="cert-row">
+        <div><div class="cert-name">Design and Innovation</div><div class="cert-org">Semester 2 coursework</div></div>
+        <div class="cert-date">Completed</div>
+      </div>
+    </div>
+
+    <div class="eyebrow reveal" style="margin-top:64px;">Strengths</div>
+    <div class="strength-row reveal">
+      <span class="strength-chip">Quick Learner</span>
+      <span class="strength-chip">Team Collaborator</span>
+      <span class="strength-chip">Detail-Oriented</span>
+      <span class="strength-chip">Problem Solver</span>
+      <span class="strength-chip">Organized &amp; Punctual</span>
+      <span class="strength-chip">Passionate about AI Development</span>
+    </div>
+
+    <div class="record-strip reveal">
+      <div class="rlabel">Academic record</div>
+      <div class="record-line">
+        <span>SSLC <b>97.28%</b></span><span class="record-sep">·</span>
+        <span>PUC <b>92.83%</b></span><span class="record-sep">·</span>
+        <span>Sem 1 SGPA <b>9.91/10</b></span><span class="record-sep">·</span>
+        <span>Sem 2 <b>Completed</b></span><span class="record-sep">·</span>
+        <span>Sem 3 <b>In progress</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap contact-inner">
+    <div class="eyebrow center" style="justify-content:center; color:#a1a1a6;">Contact</div>
+    <h2>Let's talk about the internship.</h2>
+    <p>I'm actively looking for an internship to apply what I'm learning and keep growing as an AI developer. Reach out — I reply quickly.</p>
+    <div class="contact-links">
+      <a href="mailto:ananyasr2025@gmail.com">✉ ananyasr2025@gmail.com</a>
+      <a href="https://linkedin.com/in/ananya-s-r-7a682b385" target="_blank" rel="noopener">in/ananya-s-r</a>
+      <a href="https://github.com/ananyasr2025" target="_blank" rel="noopener">github.com/ananyasr2025</a>
+    </div>
+    <div class="footer-bottom wrap" style="padding:0;">
+      <span>© 2026 Ananya S R</span>
+      <span>Built with HTML &amp; CSS</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
