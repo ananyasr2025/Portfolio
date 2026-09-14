@@ -127,7 +127,7 @@ Helping coordinate student engagement, HR development activities, and department
 
 * Semester 3 — In Progress
 * Semester 1 SGPA: **9.91 / 10**
-* Semester 2: Completed
+* Semester 2:SGPA: **9.75 /10*
 
 ### Pre-University — PCMC
 
